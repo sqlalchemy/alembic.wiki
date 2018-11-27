@@ -1,0 +1,89 @@
+diff --git a/alembic/runtime/migration.py b/alembic/runtime/migration.py
+index e811a36..5dee520 100644
+--- a/alembic/runtime/migration.py
++++ b/alembic/runtime/migration.py
+@@ -559,7 +559,7 @@ class RevisionStep(MigrationStep):
+     @property
+     def from_revisions(self):
+         if self.is_upgrade:
+-            return self.revision._all_down_revisions
++            return self.revision._versioned_down_revisions
+         else:
+             return (self.revision.revision, )
+ 
+@@ -568,11 +568,11 @@ class RevisionStep(MigrationStep):
+         if self.is_upgrade:
+             return (self.revision.revision, )
+         else:
+-            return self.revision._all_down_revisions
++            return self.revision._versioned_down_revisions
+ 
+     @property
+     def _has_scalar_down_revision(self):
+-        return len(self.revision._all_down_revisions) == 1
++        return len(self.revision._versioned_down_revisions) == 1
+ 
+     def should_delete_branch(self, heads):
+         if not self.is_downgrade:
+@@ -581,14 +581,14 @@ class RevisionStep(MigrationStep):
+         if self.revision.revision not in heads:
+             return False
+ 
+-        downrevs = self.revision._all_down_revisions
++        downrevs = self.revision._versioned_down_revisions
+         if not downrevs:
+             # is a base
+             return True
+         elif len(downrevs) == 1:
+             downrev = self.revision_map.get_revision(downrevs[0])
+ 
+-            if not downrev._is_real_branch_point:
++            if not downrev.is_branch_point:
+                 return False
+ 
+             descendants = set(
+@@ -668,7 +668,7 @@ class RevisionStep(MigrationStep):
+         if not self.is_upgrade:
+             return False
+ 
+-        downrevs = self.revision._all_down_revisions
++        downrevs = self.revision._versioned_down_revisions
+ 
+         if not downrevs:
+             # is a base
+@@ -687,7 +687,7 @@ class RevisionStep(MigrationStep):
+         if not self.is_upgrade:
+             return False
+ 
+-        downrevs = self.revision._all_down_revisions
++        downrevs = self.revision._versioned_down_revisions
+ 
+         if len(downrevs) > 1 and \
+                 len(heads.intersection(downrevs)) > 1:
+@@ -699,7 +699,7 @@ class RevisionStep(MigrationStep):
+         if not self.is_downgrade:
+             return False
+ 
+-        downrevs = self.revision._all_down_revisions
++        downrevs = self.revision._versioned_down_revisions
+ 
+         if self.revision.revision in heads and len(downrevs) > 1:
+             return True
+@@ -707,13 +707,15 @@ class RevisionStep(MigrationStep):
+         return False
+ 
+     def update_version_num(self, heads):
++        down_revisions = self.revision._versioned_down_revisions
++
+         if not self._has_scalar_down_revision:
+-            downrev = heads.intersection(self.revision._all_down_revisions)
++            downrev = heads.intersection(down_revisions)
+             assert len(downrev) == 1, \
+                 "Can't do an UPDATE because downrevision is ambiguous"
+             down_revision = list(downrev)[0]
+         else:
+-            down_revision = self.revision._all_down_revisions[0]
++            down_revision = down_revisions[0]
+ 
+         if self.is_upgrade:
+             return down_revision, self.revision.revision

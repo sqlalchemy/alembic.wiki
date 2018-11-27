@@ -1,0 +1,322 @@
+classics-MacBook-Pro:alembic classic$ virtualenv .venv --no-site-packages
+The --no-site-packages flag is deprecated; it is now the default behavior.
+New python executable in .venv/bin/python
+Installing setuptools............done.
+Installing pip...............done.
+classics-MacBook-Pro:alembic classic$ .venv/bin/python setup.py test
+running test
+Searching for Mako
+Reading http://pypi.python.org/simple/Mako/
+Reading http://www.makotemplates.org/
+Best match: Mako 0.7.3
+Downloading http://pypi.python.org/packages/source/M/Mako/Mako-0.7.3.tar.gz#md5=daf7cc50f997533b573f9b40193139a2
+Processing Mako-0.7.3.tar.gz
+Running Mako-0.7.3/setup.py -q bdist_egg --dist-dir /var/folders/bv/bvGj7UN02RWNJ++8ZRcrpU+++TI/-Tmp-/easy_install-bww_Ra/Mako-0.7.3/egg-dist-tmp-rg1bGa
+warning: no files found matching '*.xml' under directory 'examples'
+warning: no files found matching '*.mako' under directory 'examples'
+warning: no files found matching 'ez_setup.py'
+no previously-included directories found matching 'doc/build/output'
+
+Installed /Users/classic/dev/alembic/Mako-0.7.3-py2.7.egg
+Searching for SQLAlchemy>=0.6.0
+Reading http://pypi.python.org/simple/SQLAlchemy/
+Reading http://www.sqlalchemy.org
+Best match: SQLAlchemy 0.8.0b2
+Downloading http://pypi.python.org/packages/source/S/SQLAlchemy/SQLAlchemy-0.8.0b2.tar.gz#md5=09537c7b425d0be433f7aceabbf23d68
+Processing SQLAlchemy-0.8.0b2.tar.gz
+Running SQLAlchemy-0.8.0b2/setup.py -q bdist_egg --dist-dir /var/folders/bv/bvGj7UN02RWNJ++8ZRcrpU+++TI/-Tmp-/easy_install-fYqacy/SQLAlchemy-0.8.0b2/egg-dist-tmp-vXmA7w
+warning: no files found matching '*.jpg' under directory 'doc'
+no previously-included directories found matching 'doc/build/output'
+zip_safe flag not set; analyzing archive contents...
+
+Installed /Users/classic/dev/alembic/SQLAlchemy-0.8.0b2-py2.7-macosx-10.6-intel.egg
+Searching for MarkupSafe>=0.9.2
+Reading http://pypi.python.org/simple/MarkupSafe/
+Reading http://dev.pocoo.org/
+Best match: MarkupSafe 0.15
+Downloading http://pypi.python.org/packages/source/M/MarkupSafe/MarkupSafe-0.15.tar.gz#md5=4e7c4d965fe5e033fa2d7bb7746bb186
+Processing MarkupSafe-0.15.tar.gz
+Running MarkupSafe-0.15/setup.py -q bdist_egg --dist-dir /var/folders/bv/bvGj7UN02RWNJ++8ZRcrpU+++TI/-Tmp-/easy_install-zmCLwC/MarkupSafe-0.15/egg-dist-tmp-Fo_oLU
+
+Installed /Users/classic/dev/alembic/MarkupSafe-0.15-py2.7-macosx-10.6-intel.egg
+running egg_info
+writing requirements to alembic.egg-info/requires.txt
+writing alembic.egg-info/PKG-INFO
+writing top-level names to alembic.egg-info/top_level.txt
+writing dependency_links to alembic.egg-info/dependency_links.txt
+writing entry points to alembic.egg-info/entry_points.txt
+reading manifest file 'alembic.egg-info/SOURCES.txt'
+reading manifest template 'MANIFEST.in'
+warning: no files found matching '*.jpg' under directory 'docs'
+warning: no files found matching '*.sty' under directory 'docs'
+warning: no files found matching '*.dat' under directory 'tests'
+writing manifest file 'alembic.egg-info/SOURCES.txt'
+running build_ext
+SKIP: Can't import DBAPI: No module named psycopg2
+-------------------- >> begin captured stdout << ---------------------
+  Creating directory /Users/classic/dev/alembic/tests/scratch/scripts...done
+  Creating directory /Users/classic/dev/alembic/tests/scratch/scripts/versions...done
+  Generating /Users/classic/dev/alembic/tests/scratch/test_alembic.ini...done
+  Generating /Users/classic/dev/alembic/tests/scratch/scripts/env.py...done
+  Generating /Users/classic/dev/alembic/tests/scratch/scripts/README...done
+  Generating /Users/classic/dev/alembic/tests/scratch/scripts/script.py.mako...done
+  Please edit configuration/connection/logging settings in
+  '/Users/classic/dev/alembic/tests/scratch/test_alembic.ini' before proceeding.
+
+--------------------- >> end captured stdout << ----------------------
+test_render_add_column (tests.test_autogenerate.AutogenRenderTest) ... ok
+test_render_add_column_w_schema (tests.test_autogenerate.AutogenRenderTest) ... ok
+test_render_check_constraint_literal (tests.test_autogenerate.AutogenRenderTest) ... ok
+test_render_check_constraint_sqlexpr (tests.test_autogenerate.AutogenRenderTest) ... ok
+test_render_col_autoinc_false_mysql (tests.test_autogenerate.AutogenRenderTest) ... ok
+test_render_col_with_server_default (tests.test_autogenerate.AutogenRenderTest) ... ok
+test_render_drop_column (tests.test_autogenerate.AutogenRenderTest) ... ok
+test_render_drop_column_w_schema (tests.test_autogenerate.AutogenRenderTest) ... ok
+test_render_drop_table (tests.test_autogenerate.AutogenRenderTest) ... ok
+test_render_drop_table_w_schema (tests.test_autogenerate.AutogenRenderTest) ... ok
+test_render_enum (tests.test_autogenerate.AutogenRenderTest) ... ok
+test_render_fk_constraint_kwarg (tests.test_autogenerate.AutogenRenderTest) ... ok
+test_render_modify_nullable (tests.test_autogenerate.AutogenRenderTest) ... ok
+test_render_modify_nullable_w_default (tests.test_autogenerate.AutogenRenderTest) ... ok
+test_render_modify_nullable_w_schema (tests.test_autogenerate.AutogenRenderTest) ... ok
+test_render_modify_type (tests.test_autogenerate.AutogenRenderTest) ... ok
+test_render_modify_type_w_schema (tests.test_autogenerate.AutogenRenderTest) ... ok
+test_render_quoted_server_default (tests.test_autogenerate.AutogenRenderTest) ... ok
+test_render_table_upgrade (tests.test_autogenerate.AutogenRenderTest) ... ok
+test_render_table_w_fk_schema (tests.test_autogenerate.AutogenRenderTest) ... ok
+test_render_table_w_metadata_schema (tests.test_autogenerate.AutogenRenderTest) ... ok
+test_render_table_w_metadata_schema_override (tests.test_autogenerate.AutogenRenderTest) ... ok
+test_render_table_w_schema (tests.test_autogenerate.AutogenRenderTest) ... ok
+test_diffs_order (tests.test_autogenerate.AutogenerateDiffOrderTest)
+Added in order to test that child tables(tables with FKs) are generated ... ok
+test_affinity_typedec (tests.test_autogenerate.AutogenerateDiffTest) ... ok
+test_diffs (tests.test_autogenerate.AutogenerateDiffTest)
+test generation of diff rules ... ok
+test_dont_barf_on_already_reflected (tests.test_autogenerate.AutogenerateDiffTest) ... ok
+test_include_symbol (tests.test_autogenerate.AutogenerateDiffTest) ... ok
+test_render_diffs (tests.test_autogenerate.AutogenerateDiffTest)
+test a full render including indentation ... ok
+test_render_nothing (tests.test_autogenerate.AutogenerateDiffTest) ... ok
+test_skip_null_type_comparison_local (tests.test_autogenerate.AutogenerateDiffTest) ... ok
+test_skip_null_type_comparison_reflected (tests.test_autogenerate.AutogenerateDiffTest) ... ok
+SKIP: Can't import DBAPI: No module named psycopg2
+SKIP: Can't import DBAPI: No module named MySQLdb
+test_bulk_insert_round_trip (tests.test_bulk_insert.RoundTripTest) ... ok
+test_single_insert_round_trip (tests.test_bulk_insert.RoundTripTest) ... ok
+tests.test_bulk_insert.test_bulk_insert ... ok
+tests.test_bulk_insert.test_bulk_insert_wrong_cols ... ok
+tests.test_bulk_insert.test_bulk_insert_pg ... ok
+tests.test_bulk_insert.test_bulk_insert_pg_single ... ok
+tests.test_bulk_insert.test_bulk_insert_pg_single_as_sql ... ok
+tests.test_bulk_insert.test_bulk_insert_pg_single_big_t_as_sql ... ok
+tests.test_bulk_insert.test_bulk_insert_mssql ... ok
+tests.test_bulk_insert.test_bulk_insert_as_sql ... ok
+tests.test_bulk_insert.test_bulk_insert_as_sql_pg ... ok
+tests.test_bulk_insert.test_bulk_insert_as_sql_mssql ... ok
+tests.test_bulk_insert.test_invalid_format ... ok
+tests.test_config.test_config_no_file_main_option ... ok
+tests.test_config.test_config_no_file_section_option ... ok
+tests.test_config.test_standalone_op ... ok
+tests.test_config.test_no_script_error ... ok
+test_batch_separator_custom (tests.test_mssql.FullEnvironmentTests) ... ok
+test_batch_separator_default (tests.test_mssql.FullEnvironmentTests) ... ok
+test_begin_comit (tests.test_mssql.FullEnvironmentTests) ... ok
+test_add_column (tests.test_mssql.OpTest) ... ok
+test_add_column_with_default (tests.test_mssql.OpTest) ... ok
+test_alter_add_server_default (tests.test_mssql.OpTest) ... ok
+test_alter_column_dont_touch_constraints (tests.test_mssql.OpTest) ... ok
+test_alter_column_new_type (tests.test_mssql.OpTest) ... ok
+test_alter_column_not_nullable_w_existing_type (tests.test_mssql.OpTest) ... ok
+test_alter_column_not_nullable_w_new_type (tests.test_mssql.OpTest) ... ok
+test_alter_column_nullable_type_required (tests.test_mssql.OpTest) ... ok
+test_alter_column_nullable_w_existing_type (tests.test_mssql.OpTest) ... ok
+test_alter_column_nullable_w_new_type (tests.test_mssql.OpTest) ... ok
+test_alter_column_rename_mssql (tests.test_mssql.OpTest) ... ok
+test_alter_do_everything (tests.test_mssql.OpTest) ... ok
+test_alter_remove_server_default (tests.test_mssql.OpTest) ... ok
+test_alter_replace_server_default (tests.test_mssql.OpTest) ... ok
+test_drop_column_w_check (tests.test_mssql.OpTest) ... ok
+test_drop_column_w_default (tests.test_mssql.OpTest) ... ok
+test_drop_index (tests.test_mssql.OpTest) ... ok
+tests.test_mysql.test_rename_column ... ok
+tests.test_mysql.test_rename_column_serv_default ... ok
+tests.test_mysql.test_rename_column_serv_compiled_default ... ok
+tests.test_mysql.test_rename_column_autoincrement ... ok
+tests.test_mysql.test_col_add_autoincrement ... ok
+tests.test_mysql.test_col_remove_autoincrement ... ok
+tests.test_mysql.test_col_nullable ... ok
+tests.test_mysql.test_col_multi_alter ... ok
+tests.test_mysql.test_col_alter_type_required ... ok
+tests.test_mysql.test_drop_fk ... ok
+tests.test_mysql.test_drop_constraint_primary ... ok
+tests.test_mysql.test_drop_unique ... ok
+tests.test_mysql.test_drop_check ... ok
+tests.test_mysql.test_drop_unknown ... ok
+tests.test_mysql.test_drop_generic_constraint ... ok
+test_destination_rev_post_context (tests.test_offline_environment.OfflineEnvironmentTest) ... ok
+test_destination_rev_pre_context (tests.test_offline_environment.OfflineEnvironmentTest) ... ok
+test_downgrade_wo_colon (tests.test_offline_environment.OfflineEnvironmentTest) ... ok
+test_head_rev_post_context (tests.test_offline_environment.OfflineEnvironmentTest) ... ok
+test_head_rev_pre_context (tests.test_offline_environment.OfflineEnvironmentTest) ... ok
+test_not_requires_connection (tests.test_offline_environment.OfflineEnvironmentTest) ... ok
+test_requires_connection (tests.test_offline_environment.OfflineEnvironmentTest) ... ok
+test_starting_rev_current_pre_context (tests.test_offline_environment.OfflineEnvironmentTest) ... ok
+test_starting_rev_post_context (tests.test_offline_environment.OfflineEnvironmentTest) ... ok
+test_starting_rev_pre_context (tests.test_offline_environment.OfflineEnvironmentTest) ... ok
+test_starting_rev_pre_context_stamp (tests.test_offline_environment.OfflineEnvironmentTest) ... ok
+test_tag_None (tests.test_offline_environment.OfflineEnvironmentTest) ... ok
+test_tag_cfg_arg (tests.test_offline_environment.OfflineEnvironmentTest) ... ok
+test_tag_cmd_arg (tests.test_offline_environment.OfflineEnvironmentTest) ... ok
+test_tag_pre_context (tests.test_offline_environment.OfflineEnvironmentTest) ... ok
+test_tag_pre_context_None (tests.test_offline_environment.OfflineEnvironmentTest) ... ok
+tests.test_op.test_rename_table ... ok
+tests.test_op.test_rename_table_schema ... ok
+tests.test_op.test_add_column ... ok
+tests.test_op.test_add_column_schema ... ok
+tests.test_op.test_add_column_with_default ... ok
+tests.test_op.test_add_column_schema_with_default ... ok
+tests.test_op.test_add_column_fk ... ok
+tests.test_op.test_add_column_schema_fk ... ok
+tests.test_op.test_add_column_schema_type
+Test that a schema type generates its constraints.... ... ok
+tests.test_op.test_add_column_schema_schema_type
+Test that a schema type generates its constraints.... ... ok
+tests.test_op.test_add_column_schema_type_checks_rule
+Test that a schema type doesn't generate a ... ok
+tests.test_op.test_add_column_fk_self_referential ... ok
+tests.test_op.test_add_column_schema_fk_self_referential ... ok
+tests.test_op.test_add_column_fk_schema ... ok
+tests.test_op.test_add_column_schema_fk_schema ... ok
+tests.test_op.test_drop_column ... ok
+tests.test_op.test_drop_column_schema ... ok
+tests.test_op.test_alter_column_nullable ... ok
+tests.test_op.test_alter_column_schema_nullable ... ok
+tests.test_op.test_alter_column_not_nullable ... ok
+tests.test_op.test_alter_column_schema_not_nullable ... ok
+tests.test_op.test_alter_column_rename ... ok
+tests.test_op.test_alter_column_schema_rename ... ok
+tests.test_op.test_alter_column_type ... ok
+tests.test_op.test_alter_column_schema_type ... ok
+tests.test_op.test_alter_column_set_default ... ok
+tests.test_op.test_alter_column_schema_set_default ... ok
+tests.test_op.test_alter_column_set_compiled_default ... ok
+tests.test_op.test_alter_column_schema_set_compiled_default ... ok
+tests.test_op.test_alter_column_drop_default ... ok
+tests.test_op.test_alter_column_schema_drop_default ... ok
+tests.test_op.test_alter_column_schema_type_unnamed ... ok
+tests.test_op.test_alter_column_schema_schema_type_unnamed ... ok
+tests.test_op.test_alter_column_schema_type_named ... ok
+tests.test_op.test_alter_column_schema_schema_type_named ... ok
+tests.test_op.test_alter_column_schema_type_existing_type ... ok
+tests.test_op.test_alter_column_schema_schema_type_existing_type ... ok
+tests.test_op.test_alter_column_schema_type_existing_type_no_const ... ok
+tests.test_op.test_alter_column_schema_schema_type_existing_type_no_const ... ok
+tests.test_op.test_alter_column_schema_type_existing_type_no_new_type ... ok
+tests.test_op.test_alter_column_schema_schema_type_existing_type_no_new_type ... ok
+tests.test_op.test_add_foreign_key ... ok
+tests.test_op.test_add_foreign_key_schema ... ok
+tests.test_op.test_add_foreign_key_onupdate ... ok
+tests.test_op.test_add_foreign_key_ondelete ... ok
+tests.test_op.test_add_foreign_key_self_referential ... ok
+tests.test_op.test_add_check_constraint ... ok
+tests.test_op.test_add_check_constraint_schema ... ok
+tests.test_op.test_add_unique_constraint ... ok
+tests.test_op.test_add_unique_constraint_schema ... ok
+tests.test_op.test_add_unique_constraint_auto_cols ... ok
+tests.test_op.test_drop_constraint ... ok
+tests.test_op.test_drop_constraint_schema ... ok
+tests.test_op.test_create_index ... ok
+tests.test_op.test_create_index_schema ... ok
+tests.test_op.test_drop_index ... ok
+tests.test_op.test_drop_index_schema ... ok
+tests.test_op.test_drop_table ... ok
+tests.test_op.test_drop_table_schema ... ok
+tests.test_op.test_create_table_selfref ... ok
+tests.test_op.test_create_table_fk_and_schema ... ok
+tests.test_op.test_create_table_no_pk ... ok
+tests.test_op.test_create_table_two_fk ... ok
+tests.test_op.test_inline_literal ... ok
+tests.test_op.test_cant_op ... ok
+test_batch_separator_custom (tests.test_oracle.FullEnvironmentTests) ... ok
+test_batch_separator_default (tests.test_oracle.FullEnvironmentTests) ... ok
+test_begin_comit (tests.test_oracle.FullEnvironmentTests) ... ok
+test_add_column (tests.test_oracle.OpTest) ... ok
+test_add_column_with_default (tests.test_oracle.OpTest) ... ok
+test_alter_add_server_default (tests.test_oracle.OpTest) ... ok
+test_alter_column_new_type (tests.test_oracle.OpTest) ... ok
+test_alter_column_not_nullable_w_existing_type (tests.test_oracle.OpTest) ... ok
+test_alter_column_not_nullable_w_new_type (tests.test_oracle.OpTest) ... ok
+test_alter_column_nullable_w_existing_type (tests.test_oracle.OpTest) ... ok
+test_alter_column_nullable_w_new_type (tests.test_oracle.OpTest) ... ok
+test_alter_column_rename_oracle (tests.test_oracle.OpTest) ... ok
+test_alter_do_everything (tests.test_oracle.OpTest) ... ok
+test_alter_remove_server_default (tests.test_oracle.OpTest) ... ok
+test_alter_replace_server_default (tests.test_oracle.OpTest) ... ok
+test_drop_column_w_check (tests.test_oracle.OpTest) ... ok
+test_drop_column_w_default (tests.test_oracle.OpTest) ... ok
+test_drop_index (tests.test_oracle.OpTest) ... ok
+test_offline_distinct_enum_create (tests.test_postgresql.PGOfflineEnumTest) ... ok
+test_offline_distinct_enum_drop (tests.test_postgresql.PGOfflineEnumTest) ... ok
+test_offline_inline_enum_create (tests.test_postgresql.PGOfflineEnumTest) ... ok
+test_offline_inline_enum_drop (tests.test_postgresql.PGOfflineEnumTest) ... ok
+SKIP: Can't import DBAPI: No module named psycopg2
+SKIP: Can't import DBAPI: No module named psycopg2
+test_001_environment (tests.test_revision_create.GeneralOrderedTests) ... ok
+test_002_rev_ids (tests.test_revision_create.GeneralOrderedTests) ... ok
+test_003_heads (tests.test_revision_create.GeneralOrderedTests) ... ok
+test_004_rev (tests.test_revision_create.GeneralOrderedTests) ... ok
+test_005_nextrev (tests.test_revision_create.GeneralOrderedTests) ... ok
+test_006_from_clean_env (tests.test_revision_create.GeneralOrderedTests) ... ok
+test_007_no_refresh (tests.test_revision_create.GeneralOrderedTests) ... ok
+test_008_long_name (tests.test_revision_create.GeneralOrderedTests) ... ok
+test_args (tests.test_revision_create.ScriptNamingTest) ... ok
+test_args_propagate (tests.test_revision_create.TemplateArgsTest) ... ok
+test_tmpl_args_revision (tests.test_revision_create.TemplateArgsTest) ... ok
+tests.test_revision_paths.test_upgrade_path ... ok
+tests.test_revision_paths.test_relative_upgrade_path ... ok
+tests.test_revision_paths.test_invalid_relative_upgrade_path ... ok
+tests.test_revision_paths.test_downgrade_path ... ok
+tests.test_revision_paths.test_relative_downgrade_path ... ok
+tests.test_revision_paths.test_invalid_relative_downgrade_path ... ok
+tests.test_revision_paths.test_invalid_move_rev_to_none ... ok
+tests.test_revision_paths.test_invalid_move_higher_to_lower ... ok
+tests.test_sql_script.test_begin_comit ... ok
+tests.test_sql_script.test_version_from_none_insert ... ok
+tests.test_sql_script.test_version_from_middle_update ... ok
+tests.test_sql_script.test_version_to_none ... ok
+tests.test_sql_script.test_version_to_middle ... ok
+tests.test_sql_script.test_stamp ... ok
+test__update_current_rev (tests.test_version_table.TestMigrationContext) ... ok
+test_config_default_version_table_name (tests.test_version_table.TestMigrationContext) ... ok
+test_config_explicit_version_table_name (tests.test_version_table.TestMigrationContext) ... ok
+test_get_current_revision (tests.test_version_table.TestMigrationContext) ... ok
+test_get_current_revision_creates_version_table (tests.test_version_table.TestMigrationContext) ... ok
+test_get_current_revision_error_if_starting_rev_given_online (tests.test_version_table.TestMigrationContext) ... ok
+test_get_current_revision_offline (tests.test_version_table.TestMigrationContext) ... ok
+test_error_on_new_with_missing_revision (tests.test_versioning.VersionNameTemplateTest) ... ok
+test_lookup_legacy (tests.test_versioning.VersionNameTemplateTest) ... ok
+test_option (tests.test_versioning.VersionNameTemplateTest) ... ok
+test_001_revisions (tests.test_versioning.VersioningTest) ... ok
+test_002_upgrade (tests.test_versioning.VersioningTest) ... ok
+test_003_downgrade (tests.test_versioning.VersioningTest) ... ok
+test_004_downgrade (tests.test_versioning.VersioningTest) ... ok
+test_005_upgrade (tests.test_versioning.VersioningTest) ... ok
+test_006_upgrade_again (tests.test_versioning.VersioningTest) ... ok
+
+----------------------------------------------------------------------
+Ran 228 tests in 1.568s
+
+OK (skipped=5)
+Error in atexit._run_exitfuncs:
+Traceback (most recent call last):
+  File "/Library/Frameworks/Python.framework/Versions/2.7/lib/python2.7/atexit.py", line 24, in _run_exitfuncs
+    func(*targs, **kargs)
+  File "/Library/Frameworks/Python.framework/Versions/2.7/lib/python2.7/multiprocessing/util.py", line 284, in _exit_function
+    info('process shutting down')
+TypeError: 'NoneType' object is not callable
+Error in sys.exitfunc:
+Traceback (most recent call last):
+  File "/Library/Frameworks/Python.framework/Versions/2.7/lib/python2.7/atexit.py", line 24, in _run_exitfuncs
+    func(*targs, **kargs)
+  File "/Library/Frameworks/Python.framework/Versions/2.7/lib/python2.7/multiprocessing/util.py", line 284, in _exit_function
+    info('process shutting down')

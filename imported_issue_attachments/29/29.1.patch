@@ -1,0 +1,37 @@
+diff -r 6289e26f32ab alembic/script.py
+--- a/alembic/script.py	Fri Feb 03 09:51:53 2012 -0500
++++ b/alembic/script.py	Tue Feb 07 18:57:55 2012 -0500
+@@ -30,7 +30,9 @@
+     @classmethod
+     def from_config(cls, config):
+         return ScriptDirectory(
+-                    config.get_main_option('script_location'),
++                    util.coerce_resource_to_filename(
++                        config.get_main_option('script_location')
++                    ),
+                     file_template = config.get_main_option(
+                                         'file_template', 
+                                         _default_file_template)
+diff -r 6289e26f32ab alembic/util.py
+--- a/alembic/util.py	Fri Feb 03 09:51:53 2012 -0500
++++ b/alembic/util.py	Tue Feb 07 18:57:55 2012 -0500
+@@ -111,6 +111,19 @@
+             else:
+                 attr_names.add(methname)
+ 
++def coerce_resource_to_filename(fname):
++    """Interpret a filename as either a filesystem location or as a package resource.
++    
++    Names that start with "egg:" are interpreted as resources
++    and coerced to a file location.
++    
++    """
++    if fname.startswith("egg:"):
++        import pkg_resources
++        egg, fname = fname.split(':')
++        fname = pkg_resources.resource_filename(*fname.split(':'))
++    return fname
++
+ def status(_statmsg, fn, *arg, **kw):
+     msg(_statmsg + "...", False)
+     try:

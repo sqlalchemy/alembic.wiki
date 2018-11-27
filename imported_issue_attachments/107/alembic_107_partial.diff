@@ -1,0 +1,102 @@
+diff -r 5c05656a0f81 -r 7f63c1512739 alembic/autogenerate.py
+--- a/alembic/autogenerate.py	Wed Apr 24 10:39:25 2013 -0400
++++ b/alembic/autogenerate.py	Sat May 11 13:36:31 2013 +0800
+@@ -225,7 +225,7 @@
+         _compare_columns(s, tname,
+                 conn_column_info[(s, tname)],
+                 metadata.tables[name],
+-                diffs, autogen_context)
++                diffs, autogen_context, inspector)
+
+     # TODO:
+     # index add/drop
+@@ -236,7 +236,7 @@
+ # element comparison
+
+ def _compare_columns(schema, tname, conn_table, metadata_table,
+-                                diffs, autogen_context):
++                                diffs, autogen_context, inspector):
+     name = '%s.%s' % (schema, tname) if schema else tname
+     metadata_cols_by_name = dict((c.name, c) for c in metadata_table.c)
+     conn_col_names = set(conn_table)
+@@ -281,6 +281,51 @@
+         if col_diff:
+             diffs.append(col_diff)
+
++    #compare index
++    conn_indexes = inspector.get_indexes(tname)
++
++    m_indexes = {}
++    m_keys = set()
++    c_indexes = {}
++    c_keys = set()
++
++    for i in metadata_table.indexes:
++        m_indexes[i.name] = {'name':i.name, 'table':tname, 'unique':i.unique, 'column_names': [y.name for y in i.columns]}
++        m_keys.add(i.name)
++
++    for i in conn_indexes:
++        c_indexes[i['name']] = {'name':i['name'], 'table':tname, 'unique':i['unique'], 'column_names': i['column_names']}
++        c_keys.add(i['name'])
++
++    diff_add = m_keys - c_keys
++    if diff_add:
++        for x in diff_add:
++            diffs.append(("add_index", m_indexes[x]))
++            log.info("Detected add index '%s on %s(%s)'" % (x, tname, ','.join(["%r" % y for y in m_indexes[x]['column_names']])))
++
++    diff_del = c_keys - m_keys
++    if diff_del:
++        for x in diff_del:
++            diffs.append(("remove_index", c_indexes[x]))
++            log.info("Detected remove index '%s on %s'" % (x, tname))
++
++    diff_change = m_keys & c_keys
++    if diff_change:
++        for x in diff_change:
++            a = m_indexes[x]
++            b = c_indexes[x]
++
++            if a != b:
++                diffs.append(("remove_index", b))
++                diffs.append(("add_index", a))
++
++                d = ''
++                if a['unique'] != b['unique']:
++                    d += (' unique=%r' % a['unique']) + ' to ' + ('unique=%r' % b['unique'])
++                if a['column_names'] != b['column_names']:
++                    d += ' columns %r to %r' % (a['column_names'], b['column_names'])
++                log.info("Detected change index '%s on %s changes as: %s'" % (x, tname, d))
++
+ def _compare_nullable(schema, tname, cname, conn_col,
+                             metadata_col_nullable, diffs,
+                             autogen_context):
+@@ -397,6 +469,7 @@
+     _commands = {
+         "table": (_drop_table, _add_table),
+         "column": (_drop_column, _add_column),
++        "index": (_drop_index, _add_index),
+     }
+
+     cmd_callables = _commands[cmd_type]
+@@ -475,6 +548,20 @@
+     text += ")"
+     return text
+
++def _add_index(index, autogen_context):
++    #process indexes by limodou 2013/05/09
++    text = "op.create_index('%(name)s', '%(table)s', %(columns)s, unique=%(unique)r)" % {
++        'name':index['name'],
++        'table':index['table'],
++        'columns':[str(x) for x in index['column_names']],
++        'unique': index['unique']
++    }
++    return text
++
++def _drop_index(index, autogen_context):
++    text = "op.drop_index('%s', '%s')" % (index['name'], index['table'])
++    return text
++
+ def _add_column(schema, tname, column, autogen_context):
+     text = "%(prefix)sadd_column(%(tname)r, %(column)s" % {
+             "prefix": _alembic_autogenerate_prefix(autogen_context),

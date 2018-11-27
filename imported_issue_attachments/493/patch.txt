@@ -1,0 +1,19 @@
+--- compare.py	2018-05-04 14:07:50.000000000 +0200
++++ patched.py	2018-05-04 14:01:39.000000000 +0200
+@@ -30,6 +30,7 @@
+ 
+     connection = autogen_context.connection
+     include_schemas = autogen_context.opts.get('include_schemas', False)
++    target_schema = autogen_context.opts.get('target_schema', None)
+ 
+     inspector = Inspector.from_engine(connection)
+ 
+@@ -42,7 +43,7 @@
+         schemas.discard(default_schema)
+         schemas.add(None)
+     else:
+-        schemas = [None]
++        schemas = {target_schema}
+ 
+     comparators.dispatch("schema", autogen_context.dialect.name)(
+         autogen_context, upgrade_ops, schemas

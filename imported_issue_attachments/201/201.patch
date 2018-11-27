@@ -1,0 +1,136 @@
+diff --git a/alembic/environment.py b/alembic/environment.py
+index cba3beb..c86b5b2 100644
+--- a/alembic/environment.py
++++ b/alembic/environment.py
+@@ -121,6 +121,18 @@ class EnvironmentContext(object):
+         """
+         return self.context_opts.get('as_sql', False)
+ 
++    def is_transaction_per_migration(self):
++        """Return True if the context is configured to run transactions
++        per migration.
++
++        This corresponds to the :paramref:`.configure.transaction_per_migration`
++        flag.
++
++        .. versionadded:: 0.6.5
++
++        """
++        return self.get_context()._transaction_per_migration
++
+     def is_transactional_ddl(self):
+         """Return True if the context is configured to expect a
+         transactional DDL capable backend.
+@@ -261,6 +273,7 @@ class EnvironmentContext(object):
+             url=None,
+             dialect_name=None,
+             transactional_ddl=None,
++            transaction_per_migration=False,
+             output_buffer=None,
+             starting_rev=None,
+             tag=None,
+@@ -325,6 +338,12 @@ class EnvironmentContext(object):
+          DDL on or off;
+          this otherwise defaults to whether or not the dialect in
+          use supports it.
++        :param transaction_per_migration: if True, nest each migration script
++         in a transaction rather than the full series of migrations to
++         run.
++
++         .. versionadded:: 0.6.5
++
+         :param output_buffer: a file-like object that will be used
+          for textual output
+          when the ``--sql`` option is used to generate SQL scripts.
+@@ -635,6 +654,7 @@ class EnvironmentContext(object):
+             opts['tag'] = tag
+         if template_args and 'template_args' in opts:
+             opts['template_args'].update(template_args)
++        opts["transaction_per_migration"] = transaction_per_migration
+         opts['target_metadata'] = target_metadata
+         opts['include_symbol'] = include_symbol
+         opts['include_object'] = include_object
+@@ -709,7 +729,7 @@ class EnvironmentContext(object):
+         """
+         self.get_context().impl.static_output(text)
+ 
+-    def begin_transaction(self):
++    def begin_transaction(self, _per_migration=False):
+         """Return a context manager that will
+         enclose an operation within a "transaction",
+         as defined by the environment's offline
+@@ -752,7 +772,15 @@ class EnvironmentContext(object):
+         mode.
+ 
+         """
+-        if not self.is_transactional_ddl():
++
++        transaction_now = _per_migration == self.is_transaction_per_migration()
++
++        if not transaction_now:
++            @contextmanager
++            def do_nothing():
++                yield
++            return do_nothing()
++        elif not self.is_transactional_ddl():
+             @contextmanager
+             def do_nothing():
+                 yield
+diff --git a/alembic/migration.py b/alembic/migration.py
+index 9a01b01..74b95ec 100644
+--- a/alembic/migration.py
++++ b/alembic/migration.py
+@@ -64,6 +64,9 @@ class MigrationContext(object):
+         as_sql = opts.get('as_sql', False)
+         transactional_ddl = opts.get("transactional_ddl")
+ 
++        self._transaction_per_migration = opts.get(
++                                            "transaction_per_migration", False)
++
+         if as_sql:
+             self.connection = self._stdout_connection(connection)
+             assert self.connection is not None
+@@ -208,24 +211,25 @@ class MigrationContext(object):
+         for change, prev_rev, rev, doc in self._migrations_fn(
+                                             self.get_current_revision(),
+                                             self):
+-            if current_rev is False:
+-                current_rev = prev_rev
+-                if self.as_sql and not current_rev:
+-                    self._version.create(self.connection)
+-            if doc:
+-                log.info("Running %s %s -> %s, %s", change.__name__, prev_rev,
+-                    rev, doc)
+-            else:
+-                log.info("Running %s %s -> %s", change.__name__, prev_rev, rev)
+-            if self.as_sql:
+-                self.impl.static_output(
+-                        "-- Running %s %s -> %s" %
+-                        (change.__name__, prev_rev, rev)
+-                    )
+-            change(**kw)
+-            if not self.impl.transactional_ddl:
+-                self._update_current_rev(prev_rev, rev)
+-            prev_rev = rev
++            with self.environment.begin_transaction(_per_migration=True):
++                if current_rev is False:
++                    current_rev = prev_rev
++                    if self.as_sql and not current_rev:
++                        self._version.create(self.connection)
++                if doc:
++                    log.info("Running %s %s -> %s, %s", change.__name__, prev_rev,
++                        rev, doc)
++                else:
++                    log.info("Running %s %s -> %s", change.__name__, prev_rev, rev)
++                if self.as_sql:
++                    self.impl.static_output(
++                            "-- Running %s %s -> %s" %
++                            (change.__name__, prev_rev, rev)
++                        )
++                change(**kw)
++                if not self.impl.transactional_ddl:
++                    self._update_current_rev(prev_rev, rev)
++                prev_rev = rev
+ 
+         if rev is not False:
+             if self.impl.transactional_ddl:

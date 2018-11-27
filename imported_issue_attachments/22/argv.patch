@@ -1,0 +1,12 @@
+diff --git a/alembic/config.py b/alembic/config.py
+--- a/alembic/config.py
++++ b/alembic/config.py
+@@ -184,7 +184,7 @@
+             add_options(subparser, positional, kwarg)
+             subparser.set_defaults(cmd=(fn, positional, kwarg))
+ 
+-    options = parser.parse_args()
++    options = parser.parse_args(argv)
+ 
+     fn, positional, kwarg = options.cmd
+ 

@@ -1,0 +1,52 @@
+$ python migration.py db migrate
+INFO  [alembic.migration] Context impl MySQLImpl.
+INFO  [alembic.migration] Will assume non-transactional DDL.
+INFO  [alembic.autogenerate.compare] Detected removed table u'vacancies'
+INFO  [alembic.autogenerate.compare] Detected removed table u'users'
+INFO  [alembic.autogenerate.compare] Detected removed table u'companies'
+INFO  [alembic.autogenerate.compare] Detected removed table u'queryurls'
+Traceback (most recent call last):
+  File "migration.py", line 21, in <module>
+    manager.run()
+  File "/home/bigparser/workspace/config/development/env/local/lib/python2.7/site-packages/flask_script/__init__.py", line 412, in run
+    result = self.handle(sys.argv[0], sys.argv[1:])
+  File "/home/bigparser/workspace/config/development/env/local/lib/python2.7/site-packages/flask_script/__init__.py", line 383, in handle
+    res = handle(*args, **config)
+  File "/home/bigparser/workspace/config/development/env/local/lib/python2.7/site-packages/flask_script/commands.py", line 216, in __call__
+    return self.run(*args, **kwargs)
+  File "/home/bigparser/workspace/config/development/env/local/lib/python2.7/site-packages/flask_migrate/__init__.py", line 80, in migrate
+    command.revision(config, message, autogenerate = True, sql = sql)
+  File "/home/bigparser/workspace/config/development/env/local/lib/python2.7/site-packages/alembic/command.py", line 101, in revision
+    script.run_env()
+  File "/home/bigparser/workspace/config/development/env/local/lib/python2.7/site-packages/alembic/script.py", line 208, in run_env
+    util.load_python_file(self.dir, 'env.py')
+  File "/home/bigparser/workspace/config/development/env/local/lib/python2.7/site-packages/alembic/util.py", line 230, in load_python_file
+    module = load_module_py(module_id, path)
+  File "/home/bigparser/workspace/config/development/env/local/lib/python2.7/site-packages/alembic/compat.py", line 63, in load_module_py
+    mod = imp.load_source(module_id, path, fp)
+  File "migrations/env.py", line 72, in <module>
+    run_migrations_online()
+  File "migrations/env.py", line 65, in run_migrations_online
+    context.run_migrations()
+  File "<string>", line 7, in run_migrations
+  File "/home/bigparser/workspace/config/development/env/local/lib/python2.7/site-packages/alembic/environment.py", line 696, in run_migrations
+    self.get_context().run_migrations(**kw)
+  File "/home/bigparser/workspace/config/development/env/local/lib/python2.7/site-packages/alembic/migration.py", line 248, in run_migrations
+    self):
+  File "/home/bigparser/workspace/config/development/env/local/lib/python2.7/site-packages/alembic/command.py", line 87, in retrieve_migrations
+    autogen._produce_migration_diffs(context, template_args, imports)
+  File "/home/bigparser/workspace/config/development/env/local/lib/python2.7/site-packages/alembic/autogenerate/api.py", line 144, in _produce_migration_diffs
+    _indent(_produce_downgrade_commands(diffs, autogen_context))
+  File "/home/bigparser/workspace/config/development/env/local/lib/python2.7/site-packages/alembic/autogenerate/api.py", line 233, in _produce_downgrade_commands
+    buf.append(_invoke_command("downgrade", diff, autogen_context))
+  File "/home/bigparser/workspace/config/development/env/local/lib/python2.7/site-packages/alembic/autogenerate/api.py", line 241, in _invoke_command
+    return _invoke_adddrop_command(updown, args, autogen_context)
+  File "/home/bigparser/workspace/config/development/env/local/lib/python2.7/site-packages/alembic/autogenerate/api.py", line 266, in _invoke_adddrop_command
+    return cmd_callables[1](*cmd_args)
+  File "/home/bigparser/workspace/config/development/env/local/lib/python2.7/site-packages/alembic/autogenerate/render.py", line 55, in _add_table
+    [_render_column(col, autogen_context) for col in table.c]
+  File "/home/bigparser/workspace/config/development/env/local/lib/python2.7/site-packages/alembic/autogenerate/render.py", line 326, in _render_column
+    column.server_default, autogen_context
+  File "/home/bigparser/workspace/config/development/env/local/lib/python2.7/site-packages/alembic/autogenerate/render.py", line 356, in _render_server_default
+    dialect=autogen_context['dialect']))
+UnicodeEncodeError: 'ascii' codec can't encode characters in position 1-3: ordinal not in range(128)
